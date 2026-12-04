@@ -1587,7 +1587,7 @@
           <div class="accordion-item">
             <button class="accordion-question" onclick="toggleAccordion(this)">Esqueci minha senha, como recupero?</button>
             <div class="accordion-answer">
-              <p><strong>R:</strong> Na tela de login, insira seu e-mail e clique em "Esqueceu a senha?". Um link de redefinição será enviado para o seu e-mail institucional.</p>
+              <p><strong>R:</strong> Na tela de login, insira seu e-mail institucional e clique em "Esqueceu a senha?". Confira também as pastas de spam e lixo eletrônico. Se o link não chegar, confirme com o administrador se esse é o e-mail cadastrado na conta.</p>
             </div>
           </div>
           <div class="accordion-item">
@@ -1605,7 +1605,7 @@
           <div class="accordion-item">
             <button class="accordion-question" onclick="toggleAccordion(this)">Como cadastrar um novo motorista ou alterar um membro da equipe?</button>
             <div class="accordion-answer">
-              <p><strong>R:</strong> Administradores possuem o botão "⚙️ Gestão da Unidade" no cabeçalho. Ao acessá-lo, clique no lápis (✏️) ao lado de qualquer membro para atualizar dados e marcar a opção "Pode atuar como Motorista". Para alterar quem é o motorista principal notificado, acesse a "Gestão do Motorista da Unidade" que fica dentro do botão "Meu Perfil".</p>
+              <p><strong>R:</strong> Administradores possuem o botão "⚙️ Gestão da Unidade" no cabeçalho. Ao acessá-lo, use o lápis (✏️) para editar os dados do membro e a chave (🔑) para enviar um link de redefinição de senha ao e-mail cadastrado. Para alterar quem é o motorista principal notificado, acesse a "Gestão do Motorista da Unidade" dentro de "Meu Perfil".</p>
             </div>
           </div>
         </div>
@@ -1999,7 +1999,11 @@
         'auth/invalid-credential': 'As credenciais de acesso estão incorretas.',
         'auth/email-already-in-use': 'Este e-mail já está em uso.',
         'auth/weak-password': 'A senha é muito fraca (mínimo 6 caracteres).',
-        'auth/network-request-failed': 'Falha na conexão com a internet.'
+        'auth/network-request-failed': 'Falha na conexão com a internet.',
+        'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+        'auth/operation-not-allowed': 'O envio de redefinição está desativado no Firebase. Solicite ao administrador que habilite o provedor E-mail/Senha.',
+        'auth/unauthorized-continue-uri': 'O domínio deste aplicativo não está autorizado para links de autenticação no Firebase.',
+        'auth/user-disabled': 'Esta conta está desativada. Procure o administrador do sistema.'
       };
       function traduzirErroAuth(erro) { return errosAuth[erro.code] || erro.message; }
 
@@ -2260,14 +2264,16 @@
           }
       };
 
-      window.recuperarSenha = () => { 
-        const email = document.getElementById("login-user").value; 
-        if(!email) return alert("Por favor, digite seu e-mail para redefinir a senha."); 
-        sendPasswordResetEmail(auth, email)
-          .then(() => {
-            alert(`Um e-mail de redefinição de senha foi enviado para ${email}.\n\nPor favor, verifique sua caixa de entrada e também a pasta de spam/lixo eletrônico.\n\nO envio pode levar alguns minutos.`);
-          })
-          .catch((error) => { alert("Ocorreu um erro. Verifique se o e-mail está correto e tente novamente."); }); 
+      window.recuperarSenha = async () => {
+        const email = document.getElementById("login-user").value.trim().toLowerCase();
+        if (!email) return alert("Por favor, digite seu e-mail para redefinir a senha.");
+        auth.languageCode = 'pt-BR';
+        try {
+          await sendPasswordResetEmail(auth, email);
+          alert(`Se houver uma conta cadastrada para ${email}, o Firebase enviará um link de redefinição. Verifique também a pasta de spam/lixo eletrônico; o envio pode levar alguns minutos.`);
+        } catch (error) {
+          alert(`Não foi possível solicitar a redefinição: ${traduzirErroAuth(error)}\n\nSe o problema continuar, confira no Firebase se o provedor E-mail/Senha está habilitado e se o domínio do aplicativo está autorizado.`);
+        }
       };
       window.mostrarSub9 = () => { document.getElementById('unit-screen').classList.add('hidden'); document.getElementById('comarca-screen').classList.remove('hidden'); };
       window.voltarParaTelaRegionais = () => { document.querySelectorAll('[id$="-screen"]').forEach(c => c.classList.add('hidden')); document.getElementById('unit-screen').classList.remove('hidden'); };
@@ -2707,8 +2713,12 @@
                   tdActions.style.padding = '10px 8px';
                   tdActions.style.textAlign = 'right';
                   const uidEscaped = escapeHtml(member.uid);
+                    const resetPasswordButton = AppState.user.podeTudo
+                      ? `<button class="btn-outline" aria-label="Enviar redefinição de senha" style="margin-right: 5px; width: auto; padding: 6px 8px;" onclick="enviarRedefinicaoSenhaMembro('${uidEscaped}')" title="Enviar link de redefinição de senha">🔑</button>`
+                      : '';
                   tdActions.innerHTML = `
                       <button class="btn-edit" aria-label="Editar membro" style="margin-right: 5px;" onclick="editTeamMember('${uidEscaped}')" title="Editar">✏️</button>
+                      ${resetPasswordButton}
                       <button class="btn-delete" aria-label="Remover membro" onclick="removeTeamMember('${uidEscaped}')" title="Remover">🗑️</button>
                   `;
 
@@ -2719,6 +2729,25 @@
           tbody.innerHTML = ''; // Clear loading message
           tbody.appendChild(fragment);
       }
+
+          window.enviarRedefinicaoSenhaMembro = async (uid) => {
+            if (!AppState.user.podeTudo) {
+              return showToast('Somente administradores podem solicitar a redefinição de senha.', 'error');
+            }
+            const member = AppState.unidade.equipe.find(m => m.uid === uid);
+            const email = String(member?.email || '').trim().toLowerCase();
+            if (!member) return showToast('Membro não encontrado.', 'error');
+            if (!email) return showToast('Este membro não possui e-mail cadastrado.', 'error');
+            if (!confirm(`Enviar um link de redefinição de senha para ${email}?`)) return;
+
+            auth.languageCode = 'pt-BR';
+            try {
+              await sendPasswordResetEmail(auth, email);
+              showToast(`Solicitação enviada para ${email}. O membro deve verificar também a pasta de spam.`, 'success');
+            } catch (error) {
+              showToast(`Não foi possível enviar: ${traduzirErroAuth(error)}`, 'error');
+            }
+          };
 
       window.editTeamMember = (uid) => {
           const member = AppState.unidade.equipe.find(m => m.uid === uid);
