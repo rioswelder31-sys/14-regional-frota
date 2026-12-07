@@ -1431,7 +1431,7 @@
         <p><strong>REDEFINIR SENHA DE MEMBRO:</strong> Na lista de membros da "Gestão da Unidade", o administrador pode usar o ícone [🔑] ao lado do lápis para solicitar o envio de um link de redefinição ao e-mail cadastrado. O membro deve conferir também a caixa de spam.</p>
 
         <h4>📝 FLUXO DE AGENDAMENTO COM APROVAÇÃO DO ADMIN</h4>
-        <p><strong>SOLICITANTE:</strong> Selecione seu nome (o sistema já carrega seu Zap).</p>
+        <p><strong>SOLICITANTES:</strong> Selecione um ou mais nomes no campo "Solicitantes", separados por vírgula. Ao confirmar a viagem, o motorista envia automaticamente a confirmação pelo WhatsApp para todos os solicitantes cadastrados com telefone. Na recusa, todos também recebem o aviso de que a viagem foi rejeitada.</p>
         <p><strong>ROTEIRO POR TRECHOS:</strong> Selecione Origem ➔ Destino e clique em [Add].</p>
         <p><em>Dica: Para viagens com múltiplas paradas, adicione cada trecho individualmente.</em></p>
         <p><strong>BOTÃO [LIMPAR]:</strong> Use para resetar o roteiro caso precise recomeçar a lista de cidades.</p>
@@ -1591,7 +1591,7 @@
           <div class="accordion-item">
             <button class="accordion-question" onclick="toggleAccordion(this)">O que acontece quando o motorista clica em Confirmar ou Rejeitar?</button>
             <div class="accordion-answer">
-              <p><strong>R:</strong> Quando o motorista clica em Confirmar ou Rejeitar, o status muda instantaneamente na agenda e o sistema abre o WhatsApp para enviar uma confirmação (ou aviso de recusa) automática para o solicitante. Isso pode acontecer em qualquer momento, mesmo antes do admin dar ciência.</p>
+              <p><strong>R:</strong> Quando o motorista clica em Confirmar ou Rejeitar, o status muda instantaneamente na agenda. Se houver vários solicitantes cadastrados na viagem, o WhatsApp será utilizado para avisar todos eles, enviando a confirmação ou o aviso de recusa. Isso pode acontecer em qualquer momento, mesmo antes do admin dar ciência.</p>
             </div>
           </div>
           <div class="accordion-item">
