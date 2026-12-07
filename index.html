@@ -1419,7 +1419,7 @@
         <p><strong>PREENCHIMENTO:</strong> Os campos de data e horário são editáveis. A data recebe automaticamente as barras (<strong>26082026</strong> → <strong>26/08/2026</strong>) e o horário recebe os dois-pontos (<strong>0615</strong> → <strong>06:15</strong>).</p>
         <p><strong>RASCUNHO E CONTINUIDADE:</strong> Use [➕ Novo BDV] para abrir outro formulário ou [⏸️ Salvar e Continuar Depois] para interromper o preenchimento. Clique em [📂 BDVs em Andamento] para retomar um rascunho ou consultar os BDVs finalizados. Digitações feitas com internet ou conexão instável são preservadas automaticamente neste dispositivo.</p>
         <p><strong>SINCRONIZAÇÃO:</strong> Sem conexão, o rascunho fica salvo localmente e é enviado ao banco automaticamente quando a internet voltar. Ao recuperar a conexão, aguarde a confirmação antes de fechar a página.</p>
-        <p><strong>IMPRESSÃO A4:</strong> Clique em [🖨️ Imprimir PDF]. O BDV é preparado em duas páginas A4 paisagem: os registros de viagem ficam na primeira e o controle do condutor, abastecimentos e declaração na segunda.</p>
+        <p><strong>IMPRESSÃO A4:</strong> Clique em [🖨️ Imprimir PDF]. O novo modelo DG/2026 é preparado em uma página A4 retrato, com identificação, registros de viagem, controle do condutor, abastecimentos e declaração.</p>
 
         <h4>✅ ACEITE ELETRÔNICO DE CONCLUSÃO</h4>
         <p><strong>COMO ACEITAR:</strong> Após o motorista iniciar o deslocamento, o solicitante verá o botão [✅ Aceite] na agenda. Abra-o pelo celular, confira a viagem, marque a confirmação e clique em [✅ Registrar aceite e gerar BDV].</p>
@@ -1495,7 +1495,7 @@
           <div class="accordion-item">
             <button class="accordion-question" onclick="toggleAccordion(this)">Como preencher e imprimir o BDV?</button>
             <div class="accordion-answer">
-              <p><strong>R:</strong> Preencha os campos do formulário oficial do BDV. Datas e horários recebem barras e dois-pontos automaticamente. Clique em [🖨️ Imprimir PDF] para gerar o documento em duas páginas A4 paisagem.</p>
+              <p><strong>R:</strong> Preencha os campos do modelo DG/2026 do BDV. Datas e horários recebem barras e dois-pontos automaticamente. Clique em [🖨️ Imprimir PDF] para gerar o documento em uma página A4 retrato.</p>
             </div>
           </div>
           <div class="accordion-item">
@@ -6571,7 +6571,6 @@
             margin: 0;
           }
           .bdv-mascara::placeholder { color: transparent; }
-          .bdv-page-two { break-before: page; page-break-before: always; }
           .bdv-form-content { display: block; }
           .bdv-aceite-painel { border: 2px solid #087f5b; border-radius: 6px; padding: 14px; margin-bottom: 16px; background: #f0fff8; }
           .bdv-aceite-painel h3 { color: #087f5b; margin-bottom: 8px; font-size: 1.1rem; }
@@ -6630,7 +6629,7 @@
             #bdv-print-area .bdv-actions { display: none !important; }
             #bdv-print-area .bdv-form-content { display: block !important; }
             #bdv-print-area input, #bdv-print-area select, #bdv-print-area textarea { border: none !important; color: #000 !important; background: transparent !important; }
-            @page { size: landscape; margin: 0.8cm; }
+            @page { size: A4 portrait; margin: 0.8cm; }
           }
         </style>
 
@@ -6696,7 +6695,7 @@
         <!-- ======================================================== -->
         <div id="bdv-form" class="bdv-form-content">
           <div class="bdv-header-title">
-            BOLETIM DIÁRIO DE VEÍCULOS/VIAGENS
+            BOLETIM DIÁRIO DE VEÍCULOS - MODELO DG/2026
           </div>
 
           <table class="bdv-table bdv-identification-table">
@@ -6760,7 +6759,6 @@
             </tbody>
           </table>
 
-          <div class="bdv-page-two">
           <table class="bdv-table bdv-controle-condutor-table">
             <thead>
               <tr>
@@ -7845,17 +7843,16 @@
             .bdv-declaracao-fields input { min-width: 70px; min-height: 12px; height: 12px; font-size: 7px; }
             .bdv-declaracao-fields label:nth-child(2) input { min-width: 120px; }
             .bdv-form-content { display: block; width: 100%; }
-            .bdv-page-two { break-before: page; page-break-before: always; }
             @media print {
               html, body {
-                width: 281mm !important;
-                min-width: 281mm !important;
+                width: 198mm !important;
+                min-width: 198mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
               }
-              .bdv-form-content { width: 281mm !important; }
+              .bdv-form-content { width: 198mm !important; }
               input, select, textarea { border: none !important; }
-              @page { size: A4 landscape; margin: 6mm 8mm; }
+              @page { size: A4 portrait; margin: 6mm 8mm; }
             }
           </style>
           </head><body>
