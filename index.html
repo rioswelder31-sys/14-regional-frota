@@ -1403,7 +1403,8 @@
         <h4>🔐 ACESSO E CONTA (AUTOATENDIMENTO)</h4>
         <p><strong>AUTO-REGISTRO:</strong> Agora você é o dono da sua conta. Na tela de login, clique em [Criar Agora].</p>
         <p><strong>DADOS:</strong> Insira Nome, E-mail Institucional e WhatsApp. Seu perfil é criado e vinculado à sua Regional (14ª ou 9ª) instantaneamente.</p>
-        <p><strong>RECUPERAÇÃO:</strong> O link de redefinição de senha vai direto para o seu e-mail funcional.</p>
+        <p><strong>SENHA:</strong> Ao cadastrar ou no login, use o ícone 👁️ ao lado da senha para mostrar ou ocultar os caracteres. A senha deve ter no mínimo 6 caracteres.</p>
+        <p><strong>RECUPERAÇÃO:</strong> Na tela de login, digite o e-mail institucional e clique em [Esqueceu a senha?]. Se o link não aparecer imediatamente, confira as pastas de spam ou lixo eletrônico. Aguarde alguns minutos e confirme com o administrador se o e-mail está correto e cadastrado na conta.</p>
     
         <h4>👤 GESTÃO DE PERFIL E INTERFACE</h4>
         <p><strong>MEU PERFIL:</strong> No topo do app, acesse o botão "Meu Perfil" para manter seu nome e telefone atualizados. As mudanças são sincronizadas com o banco de dados da Regional.</p>
@@ -1416,6 +1417,8 @@
         <p><strong>ACESSO:</strong> O BDV é aberto pelo botão [📋 BDV] no painel superior. O botão [➕ Nova Solicitação] foi removido da barra; o formulário de agendamento continua disponível na tela principal.</p>
         <p><strong>MODELO:</strong> O BDV utiliza o formulário oficial atualizado, com identificação do veículo, 20 registros de viagem, controle do condutor e registro semanal de abastecimentos.</p>
         <p><strong>PREENCHIMENTO:</strong> Os campos de data e horário são editáveis. A data recebe automaticamente as barras (<strong>26082026</strong> → <strong>26/08/2026</strong>) e o horário recebe os dois-pontos (<strong>0615</strong> → <strong>06:15</strong>).</p>
+        <p><strong>RASCUNHO E CONTINUIDADE:</strong> Use [➕ Novo BDV] para abrir outro formulário ou [⏸️ Salvar e Continuar Depois] para interromper o preenchimento. Clique em [📂 BDVs em Andamento] para retomar um rascunho ou consultar os BDVs finalizados. Digitações feitas com internet ou conexão instável são preservadas automaticamente neste dispositivo.</p>
+        <p><strong>SINCRONIZAÇÃO:</strong> Sem conexão, o rascunho fica salvo localmente e é enviado ao banco automaticamente quando a internet voltar. Ao recuperar a conexão, aguarde a confirmação antes de fechar a página.</p>
         <p><strong>IMPRESSÃO A4:</strong> Clique em [🖨️ Imprimir PDF]. O BDV é preparado em duas páginas A4 paisagem: os registros de viagem ficam na primeira e o controle do condutor, abastecimentos e declaração na segunda.</p>
 
         <h4>✅ ACEITE ELETRÔNICO DE CONCLUSÃO</h4>
@@ -1425,6 +1428,7 @@
         <h4>⚙️ GESTÃO DA UNIDADE E EQUIPE (ADMINISTRADORES)</h4>
         <p><strong>CONFIGURAÇÕES E MEMBROS:</strong> Administradores e motoristas têm acesso ao botão [⚙️ Gestão da Unidade]. Nele é possível: definir o <strong>valor de referência da diária (R$)</strong>, limpar o cache de distâncias, editar dados da equipe, definir o tipo de vínculo (Servidor, Defensor) e conceder a permissão de "Atuar como Motorista" a qualquer membro.</p>
         <p><strong>MOTORISTA TITULAR:</strong> Dentro de "Meu Perfil", há uma seção administrativa dedicada para alterar o Motorista Oficial que recebe os alertas primários via WhatsApp na Regional.</p>
+        <p><strong>REDEFINIR SENHA DE MEMBRO:</strong> Na lista de membros da "Gestão da Unidade", o administrador pode usar o ícone [🔑] ao lado do lápis para solicitar o envio de um link de redefinição ao e-mail cadastrado. O membro deve conferir também a caixa de spam.</p>
 
         <h4>📝 FLUXO DE AGENDAMENTO COM APROVAÇÃO DO ADMIN</h4>
         <p><strong>SOLICITANTE:</strong> Selecione seu nome (o sistema já carrega seu Zap).</p>
@@ -1444,7 +1448,7 @@
         <p><strong>BUFFER DE 5 MINUTOS:</strong> O sistema impede agendamentos "colados". É necessário um intervalo mínimo de 5 minutos entre o fim de uma viagem e o início da próxima para o mesmo veículo.</p>
         <p><strong>BLOQUEIOS (FOLGAS/MANUTENÇÃO):</strong> O SAD bloqueia salvamentos em datas indisponíveis. Administradores e motoristas podem criar, editar (✏️) e excluir (🗑️) bloqueios diretamente no painel superior. Após salvar, o formulário é limpo automaticamente.</p>
     
-        <h4>� PAINEL DO MOTORISTA & GPS</h4>
+        <h4>🚗 PAINEL DO MOTORISTA & GPS</h4>
         <p><strong>ACEITE REAL-TIME:</strong> O motorista possui botões de ✅ Confirmar ou ❌ Rejeitar disponíveis no status "Pendente" e pode confirmar ou rejeitar a viagem em qualquer momento, independentemente de o administrador ter dado ciência.</p>
         <p><strong>MAPA INTELIGENTE 🗺️:</strong> Ao clicar no ícone de Mapa, o Google Maps abre com todo o roteiro (todas as paradas) já traçado em ordem.</p>
 
@@ -1492,6 +1496,18 @@
             <button class="accordion-question" onclick="toggleAccordion(this)">Como preencher e imprimir o BDV?</button>
             <div class="accordion-answer">
               <p><strong>R:</strong> Preencha os campos do formulário oficial do BDV. Datas e horários recebem barras e dois-pontos automaticamente. Clique em [🖨️ Imprimir PDF] para gerar o documento em duas páginas A4 paisagem.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-question" onclick="toggleAccordion(this)">Como salvar o BDV para continuar depois?</button>
+            <div class="accordion-answer">
+              <p><strong>R:</strong> Clique em [⏸️ Salvar e Continuar Depois]. Depois, abra [📂 BDVs em Andamento] para escolher o rascunho salvo e retomar exatamente de onde parou. Use [➕ Novo BDV] para iniciar outro boletim.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-question" onclick="toggleAccordion(this)">Posso preencher o BDV sem internet?</button>
+            <div class="accordion-answer">
+              <p><strong>R:</strong> O sistema mantém uma cópia local do rascunho enquanto não houver conexão. Ao voltar a internet, ele tenta enviar o conteúdo pendente ao banco automaticamente. Aguarde a confirmação de sincronização antes de fechar o formulário.</p>
             </div>
           </div>
           <div class="accordion-item">
